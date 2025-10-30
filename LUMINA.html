@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            foy: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .auth-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .auth-tab.active {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .auth-content {
+            display: none;
+        }
+        
+        .auth-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #6a11cb;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+        }
+        
+        .demo-accounts {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .demo-account {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #eaeaea;
+        }
+        
+        .demo-account:hover {
+            border-color: #6a11cb;
+            transform: translateX(5px);
+        }
+        
+        .dashboard-section {
+            display: none;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+            position: relative;
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .stat-card:nth-child(2) {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .stat-card:nth-child(3) {
+            background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);
+        }
+        
+        .stat-card:nth-child(4) {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+        }
+        
+        .stat-card:nth-child(5) {
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+            color: #666;
+            font-weight: 600;
+            min-width: 200px;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .search-section {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        #searchInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #eaeaea;
+            border-radius: 10px 0 0 10px;
+            font-size: 16px;
+        }
+        
+        #searchBtn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .status-clear {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+        
+        .status-default {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+        
+        .restricted {
+            color: #ff416c;
+            font-weight: bold;
+            background-color: #ffe6e6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .clear {
+            color: #56ab2f;
+            font-weight: bold;
+            background-color: #e6ffe6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .restore-btn {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+        
+        .reminder-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .details-btn {
+            background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .alert-error {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+        }
+        
+        .reminder-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .reminder-list {
+            margin-top: 20px;
+        }
+        
+        .reminder-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #ff416c;
+        }
+        
+        .reminder-item.clear {
+            border-left-color: #56ab2f;
+        }
+        
+        .reminder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reminder-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .reminder-amount {
+            font-weight: bold;
+            color: #ff416c;
+        }
+        
+        .reminder-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .reminder-status {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-sent {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-cleared {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .reminder-form {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .reminder-form h3 {
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+        
+        .reminder-message {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .integration-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .provider-logos {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .provider-logo {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            font-size: 22px;
+            color: #6a11cb;
+            transition: transform 0.3s;
+            margin: 10px;
+            padding: 15px;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .provider-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .provider-logo img {
+            max-width: 120px;
+            max-height: 80px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+        
+        .provider-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Print and Reports Styles */
+        .print-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .report-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .report-controls select, .report-controls button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 2px solid #eaeaea;
+            font-size: 16px;
+        }
+        
+        .report-controls button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .report-controls button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .report-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .report-summary h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .report-stat {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .report-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+        
+        .report-stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .report-table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .report-table th, .report-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .report-table th {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .report-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .no-data-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Modal Styles for Record Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .modal-field {
+            margin-bottom: 15px;
+        }
+        
+        .modal-field label {
+            font-weight: 600;
+            color: #6a11cb;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .modal-field span {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .modal-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+        
+        /* Print-specific styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-section, .print-section * {
+                visibility: visible;
+            }
+            .print-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+            }
+            .report-controls, .modal-actions, .close-modal {
+                display: none !important;
+            }
+            .report-summary {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .report-table {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-box">
+            <div class="logo">
+                <h1>LUMINA</h1>
+                <p>Intelligent Loan Risk Platform</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginContent" class="auth-content active">
+                <div class="alert" id="loginAlert"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn">Login</button>
+                    </div>
+                </form>
+                
+                <div class="demo-accounts">
+                    <h3>Demo Accounts (Click to use):</h3>
+                    <div class="demo-account" data-email="admin@loantrack.com" data-password="admin123">
+                        <div class="email">admin@loantrack.com</div>
+                        <div class="password">Password: admin123</div>
+                    </div>
+                    <div class="demo-account" data-email="manager@mtn.com" data-password="manager123">
+                        <div class="email">manager@mtn.com</div>
+                        <div class="password">Password: manager123</div>
+                    </div>
+                    <div class="demo-account" data-email="agent@airtel.com" data-password="agent123">
+                        <div class="email">agent@airtel.com</div>
+                        <div class="password">Password: agent123</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signupContent" class="auth-content">
+                <div class="alert" id="signupAlert"></div>
+                
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Enter your last name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="organization">Organization</label>
+                        <select id="organization" required>
+                            <option value="">Select Organization</option>
+                            <option value="MTN">MTN</option>
+                            <option value="Airtel">Airtel</option>
+                            <option value="Regulatory">Regulatory Body</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="manager">Manager</option>
+                            <option value="analyst">Analyst</option>
+                            <option value="agent">Agent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard-section">
+        <div class="container">
+            <header>
+                <h1>LUMINA</h1>
+                <p class="subtitle">The AI-Powered Platform for Proactive Loan Risk Management</p>
+                <div class="user-info" id="userInfo">
+                    <!-- User info will be populated here -->
+                </div>
+            </header>
+            
+            <div class="dashboard">
+                <div class="stat-card" id="totalRecordsCard" data-filter="all">
+                    <h3>Total Records</h3>
+                    <div class="stat-value" id="totalRecords">0</div>
+                </div>
+                <div class="stat-card" id="defaultersCard" data-filter="default">
+                    <h3>Defaulters</h3>
+                    <div class="stat-value" id="defaultersCount">0</div>
+                </div>
+                <div class="stat-card" id="clearRecordsCard" data-filter="clear">
+                    <h3>Clear Records</h3>
+                    <div class="stat-value" id="clearRecords">0</div>
+                </div>
+                <div class="stat-card" id="blockedRegistrationsCard" data-filter="blocked">
+                    <h3>Blocked Registrations</h3>
+                    <div class="stat-value" id="blockedRegistrations">0</div>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" data-tab="search">Search Database</button>
+                <button class="tab" data-tab="add">Add New Record</button>
+                <button class="tab" data-tab="reminders">Send Reminders</button>
+                <button class="tab" data-tab="reports">Reports & Analytics</button>
+                <button class="tab" data-tab="integration">Service Provider Integration</button>
+            </div>
+            
+            <div class="tab-content active" id="search-tab">
+                <div class="search-section">
+                    <input type="text" id="searchInput" placeholder="Enter National ID, Phone Number, or Name">
+                    <button id="searchBtn">Search</button>
+                </div>
+                
+                <div id="searchResults">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>National ID</th>
+                                <th>Phone Number</th>
+                                <th>Provider</th>
+                                <th>Loan Amount</th>
+                                <th>Status</th>
+                                <th>Restriction</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Records will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="add-tab">
+                <div class="alert" id="addAlert"></div>
+                
+                <form id="addRecordForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nationalId">National ID</label>
+                        <input type="text" id="nationalId" placeholder="Enter national ID" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="text" id="phoneNumber" placeholder="Enter phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="provider">Service Provider</label>
+                        <select id="provider" required>
+                            <option value="">Select Provider</option>
+                            <option value="MTN">MTN</option>
+                            <option value="Airtel">Airtel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currency">Currency</label>
+                        <select id="currency" required>
+                            <option value="USD">USD ($)</option>
+                            <option value="UGX">UGX (SHS)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount</label>
+                        <input type="number" id="loanAmount" placeholder="Enter loan amount" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Loan Status</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="clear">Clear (Paid)</option>
+                            <option value="default">Default (Not Paid)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Add Record</button>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="reminders-tab">
+                <h2>Send Reminders to Defaulters</h2>
+                <p>Use this section to send payment reminders to loan defaulters and track their status.</p>
+                
+                <div class="reminder-section">
+                    <h3>Active Defaulters</h3>
+                    <div class="reminder-list" id="reminderList">
+                        <!-- Reminder items will be populated here -->
+                    </div>
+                    
+                    <div class="reminder-form">
+                        <h3>Create Custom Reminder</h3>
+                        <form id="customReminderForm">
+                            <div class="form-group">
+                                <label for="reminderDefaulter">Select Defaulter</label>
+                                <select id="reminderDefaulter" required>
+                                    <option value="">Select a defaulter</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reminderMessage">Custom Message (Optional)</label>
+                                <textarea id="reminderMessage" placeholder="Enter a custom reminder message" rows="3"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Send Custom Reminder</button>
+                        </form>
+                        
+                        <div class="reminder-message">
+                            <p><strong>Default Reminder Message:</strong></p>
+                            <p>"Dear [Name], we remind you that you have an outstanding loan of [Amount] with [Provider]. Please clear your debt to avoid restrictions on mobile services. Contact [Provider] for payment options."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="reports-tab">
+                <h2>Reports & Analytics</h2>
+                <p>Generate comprehensive reports and analytics for loan default tracking.</p>
+                
+                <div class="print-section">
+                    <div class="report-controls">
+                        <select id="reportType">
+                            <option value="defaulters">Defaulters Report</option>
+                            <option value="clear">Clear Records Report</option>
+                            <option value="all">All Records Report</option>
+                            <option value="provider">Provider-wise Report</option>
+                        </select>
+                        
+                        <select id="reportProvider">
+                            <option value="all">All Providers</option>
+                            <option value="MTN">MTN</option>
+                            <option value="Airtel">Airtel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        
+                        <button id="generateReportBtn">Generate Report</button>
+                        <button id="printReportBtn">Print Report</button>
+                    </div>
+                    
+                    <div class="report-summary" id="reportSummary">
+                        <h3 id="reportTitle">Report Summary</h3>
+                        <div class="report-stats" id="reportStats">
+                            <!-- Report stats will be populated here -->
+                        </div>
+                        
+                        <div class="report-table-container" id="reportTableContainer">
+                            <!-- Report table will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="integration-tab">
+                <h2>Service Provider Integration</h2>
+                <p>This system integrates with mobile service providers to check if applicants are loan defaulters.</p>
+                
+                <div class="provider-logos">
+                    <div class="provider-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiLz4KPHRleHQgeD0iNjAiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmY2YjAwIj5NVE48L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2Ij5Nb2JpbGU8L3RleHQ+Cjwvc3ZnPgo=" alt="MTN Logo">
+                        <div class="provider-name">MTN</div>
+                    </div>
+                    <div class="provider-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiLz4KPHRleHQgeD0iNjAiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZTMwMDJmIj5BSVJURUw8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2Ij5Nb2JpbGU8L3RleHQ+Cjwvc3ZnPgo=" alt="Airtel Logo">
+                        <div class="provider-name">AIRTEL</div>
+                    </div>
+                    <div class="provider-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMTIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiLz4KPHRleHQgeD0iNjAiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMDA3OGZmIj5PRVRIRVI8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2Ij5Qcm92aWRlcnM8L3RleHQ+Cjwvc3ZnPgo=" alt="Other Providers Logo">
+                        <div class="provider-name">OTHER PROVIDERS</div>
+                    </div>
+                </div>
+                
+                <div class="integration-section">
+                    <h3>Integration Process</h3>
+                    <ol>
+                        <li>Service providers send applicant data to our system during SIM registration</li>
+                        <li>Our system checks the applicant's National ID against the defaulters database</li>
+                        <li>If the applicant is a defaulter, the system sends a "RESTRICT" signal</li>
+                        <li>If the applicant is clear, the system sends an "APPROVE" signal</li>
+                        <li>Service providers receive the response and act accordingly</li>
+                    </ol>
+                    
+                    <div class="form-group">
+                        <label for="simApplicantId">Test SIM Registration (Enter National ID)</label>
+                        <input type="text" id="simApplicantId" placeholder="Enter National ID to test">
+                        <button type="button" class="btn" id="testRegistrationBtn">Test Registration</button>
+                    </div>
+                    
+                    <div id="testResult" class="alert" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Lumina &copy; 2025 | For official use by authorized service providers only</p>
+                <p>Organized and prepared by Muhsinfaizal60@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Details Modal -->
+    <div id="recordDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Record Details</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Record details will be populated here -->
+            </div>
+            <div class="modal-actions">
+                <button class="action-btn reminder-btn" id="modalReminderBtn">Send Reminder</button>
+                <button class="action-btn details-btn" id="modalPrintBtn">Print Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let allRecords = [];
+        let deletedRecords = [];
+        let reminders = [];
+        let currentFilter = 'all';
+        let currentRecordId = null;
+        
+        // Currency utility functions
+        function getCurrencySymbol(currencyCode) {
+            return currencyCode === 'USD' ? '$' : 'SHS';
+        }
+        
+        function formatCurrency(amount, currencyCode) {
+            const symbol = getCurrencySymbol(currencyCode);
+            const formattedAmount = parseFloat(amount).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            return `${symbol}${formattedAmount}`;
+        }
+        
+        // Authentication Management
+        function checkAuthentication() {
+            const currentUser = localStorage.getItem('currentUser');
+            return currentUser ? JSON.parse(currentUser) : null;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('isLoggedIn');
+            document.getElementById('loginForm').reset();
+            showSection('auth');
+        }
+
+        function showSection(section) {
+            document.getElementById('authSection').style.display = section === 'auth' ? 'flex' : 'none';
+            document.getElementById('dashboardSection').style.display = section === 'dashboard' ? 'block' : 'none';
+            
+            if (section === 'dashboard') {
+                initDashboard();
+            }
+        }
+
+        // Initialize demo accounts
+        function initializeDemoAccounts() {
+            const demoAccounts = [
+                {
+                    email: 'admin@loantrack.com',
+                    password: 'admin123',
+                    firstName: 'System',
+                    lastName: 'Administrator',
+                    organization: 'Regulatory',
+                    role: 'admin'
+                },
+                {
+                    email: 'manager@mtn.com',
+                    password: 'manager123',
+                    firstName: 'MTN',
+                    lastName: 'Manager',
+                    organization: 'MTN',
+                    role: 'manager'
+                },
+                {
+                    email: 'agent@airtel.com',
+                    password: 'agent123',
+                    firstName: 'AIRTEL',
+                    lastName: 'Agent',
+                    organization: 'AIRTEL',
+                    role: 'agent'
+                }
+            ];
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            const demoAccountEmails = demoAccounts.map(acc => acc.email);
+            const existingEmails = existingUsers.map(user => user.email);
+            
+            demoAccounts.forEach(account => {
+                if (!existingEmails.includes(account.email)) {
+                    existingUsers.push({
+                        ...account,
+                        id: Date.now() + Math.random(),
+                        createdAt: new Date().toISOString()
+                    });
+                }
+            });
+            
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!email || !password) {
+                showAlert('loginAlert', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                showAlert('loginAlert', 'Login successful! Redirecting...', 'success');
+                
+                document.getElementById('loginForm').reset();
+                
+                setTimeout(() => {
+                    showSection('dashboard');
+                }, 500);
+            } else {
+                showAlert('loginAlert', 'Invalid email or password', 'error');
+            }
+        });
+
+        // Signup functionality
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const organization = document.getElementById('organization').value;
+            const role = document.getElementById('role').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!firstName || !lastName || !email || !organization || !role || !password || !confirmPassword) {
+                showAlert('signupAlert', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert('signupAlert', 'Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('signupAlert', 'Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if email already exists
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showAlert('signupAlert', 'An account with this email already exists', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                organization,
+                role,
+                password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showAlert('signupAlert', 'Account created successfully! You can now log in.', 'success');
+            
+            document.getElementById('signupForm').reset();
+            
+            // Switch to login tab
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-content').forEach(content => content.classList.remove('active'));
+            document.querySelector('[data-tab="login"]').classList.add('active');
+            document.getElementById('loginContent').classList.add('active');
+            
+            // Pre-fill email in login form
+            document.getElementById('email').value = email;
+        });
+
+        // Dashboard functionality
+        function initDashboard() {
+            const user = checkAuthentication();
+            if (!user) {
+                showSection('auth');
+                return;
+            }
+            
+            displayUserInfo(user);
+            loadAllData();
+            setupDashboardEventListeners();
+            loadReminders();
+        }
+
+        function displayUserInfo(user) {
+            const userInfo = document.getElementById('userInfo');
+            userInfo.innerHTML = `
+                ${user.firstName} ${user.lastName}
+                <span>${user.organization}</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            `;
+        }
+
+        // Load all data from localStorage
+        function loadAllData() {
+            try {
+                // Load active records
+                const storedRecords = localStorage.getItem('loanRecords');
+                if (storedRecords) {
+                    allRecords = JSON.parse(storedRecords);
+                } else {
+                    // Your provided data with all 10 records
+                    allRecords = [
+                        {
+                            id: 1,
+                            name: 'NAMWASE DIANA',
+                            national_id: '12345678',
+                            phone_number: '0772000001',
+                            provider: 'MTN',
+                            loan_amount: 150.00,
+                            currency: 'USD',
+                            status: 'default'
+                        },
+                        {
+                            id: 2,
+                            name: 'NANGOBI AMINAH',
+                            national_id: '23456789',
+                            phone_number: '0773000002',
+                            provider: 'Airtel',
+                            loan_amount: 200.00,
+                            currency: 'USD',
+                            status: 'default'
+                        },
+                        {
+                            id: 3,
+                            name: 'MUKAMA FRED',
+                            national_id: '55667788',
+                            phone_number: '0775000005',
+                            provider: 'MTN',
+                            loan_amount: 250.00,
+                            currency: 'USD',
+                            status: 'clear'
+                        },
+                        {
+                            id: 4,
+                            name: 'WANUME BUMALI',
+                            national_id: '66778899',
+                            phone_number: '0776000006',
+                            provider: 'Airtel',
+                            loan_amount: 180.00,
+                            currency: 'USD',
+                            status: 'clear'
+                        },
+                        {
+                            id: 5,
+                            name: 'MBAGO FAIZAL',
+                            national_id: '0234678095',
+                            phone_number: '0700183492',
+                            provider: 'Airtel',
+                            loan_amount: 5000.00,
+                            currency: 'USD',
+                            status: 'clear'
+                        },
+                        {
+                            id: 6,
+                            name: 'KATENDE JOSHUA',
+                            national_id: '1234567890',
+                            phone_number: '0700183493',
+                            provider: 'MTN',
+                            loan_amount: 1000.00,
+                            currency: 'USD',
+                            status: 'default'
+                        },
+                        {
+                            id: 7,
+                            name: 'NAKIMULI JANE',
+                            national_id: '2345678901',
+                            phone_number: '0700183494',
+                            provider: 'Airtel',
+                            loan_amount: 750.00,
+                            currency: 'USD',
+                            status: 'clear'
+                        },
+                        {
+                            id: 8,
+                            name: 'SSEMPIJJA DAVID',
+                            national_id: '3456789012',
+                            phone_number: '0700183495',
+                            provider: 'MTN',
+                            loan_amount: 2000.00,
+                            currency: 'USD',
+                            status: 'default'
+                        },
+                        {
+                            id: 9,
+                            name: 'NAKATO SARAH',
+                            national_id: '4567890123',
+                            phone_number: '0700183496',
+                            provider: 'Airtel',
+                            loan_amount: 1500.00,
+                            currency: 'USD',
+                            status: 'clear'
+                        },
+                        {
+                            id: 10,
+                            name: 'MUGISHA PETER',
+                            national_id: '5678901234',
+                            phone_number: '0700183497',
+                            provider: 'MTN',
+                            loan_amount: 3000.00,
+                            currency: 'USD',
+                            status: 'default'
+                        }
+                    ];
+                    localStorage.setItem('loanRecords', JSON.stringify(allRecords));
+                }
+                
+                // Load deleted records
+                const storedDeleted = localStorage.getItem('deletedRecords');
+                deletedRecords = storedDeleted ? JSON.parse(storedDeleted) : [];
+                
+                updateStats();
+                displayFilteredRecords('all');
+                displayDeletedRecords();
+                populateReminderDropdown();
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showAlert('addAlert', 'Error loading data. Please try refreshing the page.', 'error');
+            }
+        }
+
+        // Save records to localStorage
+        function saveRecords() {
+            localStorage.setItem('loanRecords', JSON.stringify(allRecords));
+            localStorage.setItem('deletedRecords', JSON.stringify(deletedRecords));
+        }
+
+        // Update dashboard statistics
+        function updateStats() {
+            const total = allRecords.length;
+            const defaultersCount = allRecords.filter(d => d.status === 'default').length;
+            const clearCount = allRecords.filter(d => d.status === 'clear').length;
+            const deletedCount = deletedRecords.length;
+            
+            document.getElementById('totalRecords').textContent = total;
+            document.getElementById('defaultersCount').textContent = defaultersCount;
+            document.getElementById('clearRecords').textContent = clearCount;
+            document.getElementById('blockedRegistrations').textContent = defaultersCount;
+            document.getElementById('deletedRecords').textContent = deletedCount;
+        }
+
+        // Display filtered records
+        function displayFilteredRecords(filter) {
+            const resultsBody = document.getElementById('resultsBody');
+            currentFilter = filter;
+            
+            let filteredRecords = [];
+            
+            switch(filter) {
+                case 'all':
+                    filteredRecords = allRecords;
+                    break;
+                case 'default':
+                    filteredRecords = allRecords.filter(record => record.status === 'default');
+                    break;
+                case 'clear':
+                    filteredRecords = allRecords.filter(record => record.status === 'clear');
+                    break;
+                case 'blocked':
+                    filteredRecords = allRecords.filter(record => record.status === 'default');
+                    break;
+                default:
+                    filteredRecords = allRecords;
+            }
+            
+            if (filteredRecords.length === 0) {
+                resultsBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: #666;">No records found</td></tr>`;
+                return;
+            }
+            
+            const fragment = document.createDocumentFragment();
+            
+            filteredRecords.forEach(record => {
+                const row = document.createElement('tr');
+                
+                const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+                
+                row.innerHTML = `
+                    <td>${record.name}</td>
+                    <td>${record.national_id}</td>
+                    <td>${record.phone_number}</td>
+                    <td>${record.provider}</td>
+                    <td>${formattedAmount}</td>
+                    <td><span class="status-badge ${record.status === 'default' ? 'status-default' : 'status-clear'}">${record.status === 'default' ? 'Default' : 'Clear'}</span></td>
+                    <td class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'LOAN DEFAULTER' : 'ALLOWED'}</td>
+                    <td>
+                        <button class="action-btn details-btn" onclick="viewRecordDetails(${record.id})">Details</button>
+                        <button class="action-btn reminder-btn" onclick="sendReminderToRecord(${record.id})">Remind</button>
+                    </td>
+                `;
+                
+                fragment.appendChild(row);
+            });
+            
+            resultsBody.innerHTML = '';
+            resultsBody.appendChild(fragment);
+        }
+
+        // Display deleted records
+        function displayDeletedRecords() {
+            const deletedBody = document.getElementById('deletedBody');
+            
+            if (deletedRecords.length === 0) {
+                deletedBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: #666;">No deleted records found</td></tr>`;
+                return;
+            }
+            
+            const fragment = document.createDocumentFragment();
+            
+            deletedRecords.forEach(record => {
+                const row = document.createElement('tr');
+                
+                const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+                
+                row.innerHTML = `
+                    <td>${record.name}</td>
+                    <td>${record.national_id}</td>
+                    <td>${record.phone_number}</td>
+                    <td>${record.provider}</td>
+                    <td>${formattedAmount}</td>
+                    <td><span class="status-badge ${record.status === 'default' ? 'status-default' : 'status-clear'}">${record.status === 'default' ? 'Default' : 'Clear'}</span></td>
+                    <td>
+                        <button class="action-btn restore-btn" onclick="restoreRecord(${record.id})">Restore</button>
+                    </td>
+                `;
+                
+                fragment.appendChild(row);
+            });
+            
+            deletedBody.innerHTML = '';
+            deletedBody.appendChild(fragment);
+        }
+
+        // Search functionality
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            
+            if (query === '') {
+                displayFilteredRecords(currentFilter);
+                return;
+            }
+            
+            let recordsToSearch = allRecords;
+            
+            switch(currentFilter) {
+                case 'default':
+                    recordsToSearch = allRecords.filter(record => record.status === 'default');
+                    break;
+                case 'clear':
+                    recordsToSearch = allRecords.filter(record => record.status === 'clear');
+                    break;
+                case 'blocked':
+                    recordsToSearch = allRecords.filter(record => record.status === 'default');
+                    break;
+            }
+            
+            const filtered = recordsToSearch.filter(record => 
+                record.name.toLowerCase().includes(query) ||
+                record.national_id.includes(query) ||
+                record.phone_number.includes(query) ||
+                record.provider.toLowerCase().includes(query)
+            );
+            
+            const resultsBody = document.getElementById('resultsBody');
+            
+            if (filtered.length === 0) {
+                resultsBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: #666;">No records found matching "${query}"</td></tr>`;
+                return;
+            }
+            
+            const fragment = document.createDocumentFragment();
+            
+            filtered.forEach(record => {
+                const row = document.createElement('tr');
+                
+                const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+                
+                row.innerHTML = `
+                    <td>${record.name}</td>
+                    <td>${record.national_id}</td>
+                    <td>${record.phone_number}</td>
+                    <td>${record.provider}</td>
+                    <td>${formattedAmount}</td>
+                    <td><span class="status-badge ${record.status === 'default' ? 'status-default' : 'status-clear'}">${record.status === 'default' ? 'Default' : 'Clear'}</span></td>
+                    <td class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'LOAN DEFAULTER' : 'ALLOWED'}</td>
+                    <td>
+                        <button class="action-btn details-btn" onclick="viewRecordDetails(${record.id})">Details</button>
+                        <button class="action-btn reminder-btn" onclick="sendReminderToRecord(${record.id})">Remind</button>
+                    </td>
+                `;
+                
+                fragment.appendChild(row);
+            });
+            
+            resultsBody.innerHTML = '';
+            resultsBody.appendChild(fragment);
+        }
+
+        // Add new record
+        function addNewRecord(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const nationalId = document.getElementById('nationalId').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const provider = document.getElementById('provider').value;
+            const currency = document.getElementById('currency').value;
+            const loanAmount = document.getElementById('loanAmount').value;
+            const status = document.getElementById('status').value;
+            
+            if (!name || !nationalId || !phone || !provider || !currency || !loanAmount || !status) {
+                showAlert('addAlert', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Check if national ID already exists
+            const existingRecord = allRecords.find(record => record.national_id === nationalId);
+            if (existingRecord) {
+                showAlert('addAlert', 'A record with this National ID already exists', 'error');
+                return;
+            }
+            
+            // Create new record
+            const newRecord = {
+                id: Date.now(),
+                name,
+                national_id: nationalId,
+                phone_number: phone,
+                provider,
+                currency,
+                loan_amount: parseFloat(loanAmount),
+                status,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString()
+            };
+            
+            // Add to records array
+            allRecords.push(newRecord);
+            
+            // Save to localStorage
+            saveRecords();
+            
+            // Reset form and show success message
+            document.getElementById('addRecordForm').reset();
+            showAlert('addAlert', 'Record added successfully!', 'success');
+            
+            // Update UI
+            updateStats();
+            displayFilteredRecords(currentFilter);
+            populateReminderDropdown();
+        }
+
+        // Restore record function
+        function restoreRecord(recordId) {
+            const recordIndex = deletedRecords.findIndex(record => record.id === recordId);
+            
+            if (recordIndex !== -1) {
+                // Move record back to active records
+                const restoredRecord = deletedRecords.splice(recordIndex, 1)[0];
+                allRecords.push(restoredRecord);
+                
+                // Save to localStorage
+                saveRecords();
+                
+                // Update UI
+                updateStats();
+                displayFilteredRecords(currentFilter);
+                displayDeletedRecords();
+                populateReminderDropdown();
+                
+                showAlert('addAlert', 'Record restored successfully!', 'success');
+            }
+        }
+
+        // Test SIM registration
+        function testSimRegistration() {
+            const applicantId = document.getElementById('simApplicantId').value.trim();
+            
+            if (applicantId === '') {
+                document.getElementById('testResult').textContent = 'Please enter a National ID';
+                document.getElementById('testResult').className = 'alert alert-error';
+                document.getElementById('testResult').style.display = 'block';
+                return;
+            }
+            
+            const applicant = allRecords.find(d => d.national_id === applicantId);
+            const testResult = document.getElementById('testResult');
+            
+            if (applicant) {
+                if (applicant.status === 'default') {
+                    const formattedAmount = formatCurrency(applicant.loan_amount, applicant.currency || 'USD');
+                    
+                    testResult.innerHTML = `
+                        <strong>REGISTRATION DENIED</strong><br>
+                        Applicant: ${applicant.name}<br>
+                        National ID: ${applicant.national_id}<br>
+                        Status: <span class="restricted">LOAN DEFAULTER</span><br>
+                        Reason: Has an outstanding loan of ${formattedAmount} with ${applicant.provider}
+                    `;
+                    testResult.className = 'alert alert-error';
+                } else {
+                    testResult.innerHTML = `
+                        <strong>REGISTRATION APPROVED</strong><br>
+                        Applicant: ${applicant.name}<br>
+                        National ID: ${applicant.national_id}<br>
+                        Status: <span class="clear">CLEAR RECORD</span>
+                    `;
+                    testResult.className = 'alert alert-success';
+                }
+            } else {
+                testResult.innerHTML = `
+                    <strong>REGISTRATION APPROVED</strong><br>
+                    National ID: ${applicantId}<br>
+                    Status: <span class="clear">NO RECORD FOUND</span><br>
+                    Note: Applicant has no loan default history
+                `;
+                testResult.className = 'alert alert-success';
+            }
+            
+            testResult.style.display = 'block';
+        }
+
+        // Reminder functionality
+        function loadReminders() {
+            const storedReminders = localStorage.getItem('reminders');
+            reminders = storedReminders ? JSON.parse(storedReminders) : [];
+            displayReminders();
+        }
+
+        function saveReminders() {
+            localStorage.setItem('reminders', JSON.stringify(reminders));
+        }
+
+        function displayReminders() {
+            const reminderList = document.getElementById('reminderList');
+            
+            if (reminders.length === 0) {
+                reminderList.innerHTML = '<p style="text-align: center; padding: 20px; color: #666;">No reminders sent yet.</p>';
+                return;
+            }
+            
+            const fragment = document.createDocumentFragment();
+            
+            reminders.forEach((reminder, index) => {
+                const reminderItem = document.createElement('div');
+                reminderItem.className = `reminder-item ${reminder.status === 'cleared' ? 'clear' : ''}`;
+                
+                const statusClass = reminder.status === 'pending' ? 'status-pending' : 
+                                  reminder.status === 'sent' ? 'status-sent' : 'status-cleared';
+                
+                const formattedAmount = formatCurrency(reminder.amount, reminder.currency || 'USD');
+                
+                reminderItem.innerHTML = `
+                    <div class="reminder-header">
+                        <div class="reminder-name">${reminder.name}</div>
+                        <div class="reminder-amount">${formattedAmount}</div>
+                    </div>
+                    <div class="reminder-details">
+                        <div>National ID: ${reminder.nationalId}</div>
+                        <div>Provider: ${reminder.provider}</div>
+                        <div>Last Sent: ${new Date(reminder.lastSent).toLocaleDateString()}</div>
+                    </div>
+                    <div>
+                        <span class="reminder-status ${statusClass}">${reminder.status.toUpperCase()}</span>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="action-btn reminder-btn" onclick="sendReminder(${index})">Send Again</button>
+                    </div>
+                `;
+                
+                fragment.appendChild(reminderItem);
+            });
+            
+            reminderList.innerHTML = '';
+            reminderList.appendChild(fragment);
+        }
+
+        function populateReminderDropdown() {
+            const dropdown = document.getElementById('reminderDefaulter');
+            dropdown.innerHTML = '<option value="">Select a defaulter</option>';
+            
+            const defaulters = allRecords.filter(record => record.status === 'default');
+            
+            defaulters.forEach(defaulter => {
+                const formattedAmount = formatCurrency(defaulter.loan_amount, defaulter.currency || 'USD');
+                
+                const option = document.createElement('option');
+                option.value = defaulter.national_id;
+                option.textContent = `${defaulter.name} (${defaulter.national_id}) - ${formattedAmount}`;
+                dropdown.appendChild(option);
+            });
+        }
+
+        function sendReminderToRecord(recordId) {
+            const record = allRecords.find(r => r.id === recordId);
+            if (!record) return;
+            
+            // Check if reminder already exists
+            const existingReminderIndex = reminders.findIndex(reminder => reminder.nationalId === record.national_id);
+            
+            if (existingReminderIndex !== -1) {
+                // Update existing reminder
+                reminders[existingReminderIndex].lastSent = new Date().toISOString();
+                reminders[existingReminderIndex].sentCount = (reminders[existingReminderIndex].sentCount || 0) + 1;
+            } else {
+                // Create new reminder
+                const newReminder = {
+                    id: Date.now(),
+                    name: record.name,
+                    nationalId: record.national_id,
+                    phoneNumber: record.phone_number,
+                    provider: record.provider,
+                    currency: record.currency || 'USD',
+                    amount: record.loan_amount,
+                    status: 'sent',
+                    lastSent: new Date().toISOString(),
+                    sentCount: 1
+                };
+                
+                reminders.push(newReminder);
+            }
+            
+            saveReminders();
+            displayReminders();
+            
+            alert(`Reminder sent to ${record.name} at ${record.phone_number}`);
+        }
+
+        function sendReminder(reminderIndex) {
+            const reminder = reminders[reminderIndex];
+            
+            // Update reminder status
+            reminder.status = 'sent';
+            reminder.lastSent = new Date().toISOString();
+            reminder.sentCount = (reminder.sentCount || 0) + 1;
+            
+            saveReminders();
+            displayReminders();
+            
+            alert(`Reminder sent to ${reminder.name} at ${reminder.phoneNumber || 'their registered phone number'}`);
+        }
+
+        function createCustomReminder(e) {
+            e.preventDefault();
+            
+            const defaulterId = document.getElementById('reminderDefaulter').value;
+            const customMessage = document.getElementById('reminderMessage').value;
+            
+            if (!defaulterId) {
+                alert('Please select a defaulter');
+                return;
+            }
+            
+            const defaulter = allRecords.find(record => record.national_id === defaulterId);
+            
+            if (!defaulter) {
+                alert('Defaulter not found');
+                return;
+            }
+            
+            // Check if reminder already exists
+            const existingReminderIndex = reminders.findIndex(reminder => reminder.nationalId === defaulterId);
+            
+            if (existingReminderIndex !== -1) {
+                // Update existing reminder
+                reminders[existingReminderIndex].lastSent = new Date().toISOString();
+                reminders[existingReminderIndex].sentCount = (reminders[existingReminderIndex].sentCount || 0) + 1;
+                if (customMessage) {
+                    reminders[existingReminderIndex].customMessage = customMessage;
+                }
+            } else {
+                // Create new reminder
+                const newReminder = {
+                    id: Date.now(),
+                    name: defaulter.name,
+                    nationalId: defaulter.national_id,
+                    phoneNumber: defaulter.phone_number,
+                    provider: defaulter.provider,
+                    currency: defaulter.currency || 'USD',
+                    amount: defaulter.loan_amount,
+                    status: 'pending',
+                    lastSent: new Date().toISOString(),
+                    sentCount: 1,
+                    customMessage: customMessage || null
+                };
+                
+                reminders.push(newReminder);
+            }
+            
+            saveReminders();
+            displayReminders();
+            document.getElementById('customReminderForm').reset();
+            
+            alert(`Reminder created for ${defaulter.name}`);
+        }
+
+        // View record details
+        function viewRecordDetails(recordId) {
+            const record = allRecords.find(r => r.id === recordId);
+            if (!record) return;
+            
+            currentRecordId = recordId;
+            
+            const modalBody = document.getElementById('modalBody');
+            const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+            
+            modalBody.innerHTML = `
+                <div class="modal-field">
+                    <label>Full Name</label>
+                    <span>${record.name}</span>
+                </div>
+                <div class="modal-field">
+                    <label>National ID</label>
+                    <span>${record.national_id}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Phone Number</label>
+                    <span>${record.phone_number}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Service Provider</label>
+                    <span>${record.provider}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Loan Amount</label>
+                    <span>${formattedAmount}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Loan Status</label>
+                    <span class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'Default (Not Paid)' : 'Clear (Paid)'}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Restriction Status</label>
+                    <span class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'LOAN DEFAULTER - RESTRICTED' : 'ALLOWED'}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Created Date</label>
+                    <span>${new Date(record.created_at || new Date()).toLocaleDateString()}</span>
+                </div>
+                <div class="modal-field">
+                    <label>Last Updated</label>
+                    <span>${new Date(record.updated_at || new Date()).toLocaleDateString()}</span>
+                </div>
+            `;
+            
+            // Show the modal
+            document.getElementById('recordDetailsModal').style.display = 'flex';
+        }
+
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('recordDetailsModal').style.display = 'none';
+        });
+
+        // Modal actions
+        document.getElementById('modalReminderBtn').addEventListener('click', function() {
+            if (currentRecordId) {
+                sendReminderToRecord(currentRecordId);
+                document.getElementById('recordDetailsModal').style.display = 'none';
+            }
+        });
+
+        document.getElementById('modalPrintBtn').addEventListener('click', function() {
+            window.print();
+        });
+
+        // Enhanced Report Generation Function
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportProvider = document.getElementById('reportProvider').value;
+            
+            let filteredRecords = allRecords;
+            
+            // Filter by provider if needed
+            if (reportProvider !== 'all') {
+                filteredRecords = filteredRecords.filter(record => record.provider === reportProvider);
+            }
+            
+            // Filter by report type
+            switch(reportType) {
+                case 'defaulters':
+                    filteredRecords = filteredRecords.filter(record => record.status === 'default');
+                    break;
+                case 'clear':
+                    filteredRecords = filteredRecords.filter(record => record.status === 'clear');
+                    break;
+                case 'provider':
+                    // Already filtered by provider
+                    break;
+                // 'all' doesn't need additional filtering
+            }
+            
+            // Update report stats
+            const reportStats = document.getElementById('reportStats');
+            const total = filteredRecords.length;
+            const defaultersCount = filteredRecords.filter(d => d.status === 'default').length;
+            const clearCount = filteredRecords.filter(d => d.status === 'clear').length;
+            
+            // Calculate total loan amounts
+            const totalLoanAmount = filteredRecords.reduce((sum, record) => sum + record.loan_amount, 0);
+            const defaultersAmount = filteredRecords
+                .filter(record => record.status === 'default')
+                .reduce((sum, record) => sum + record.loan_amount, 0);
+            
+            reportStats.innerHTML = `
+                <div class="report-stat">
+                    <div class="report-stat-value">${total}</div>
+                    <div class="report-stat-label">Total Records</div>
+                </div>
+                <div class="report-stat">
+                    <div class="report-stat-value">${defaultersCount}</div>
+                    <div class="report-stat-label">Defaulters</div>
+                </div>
+                <div class="report-stat">
+                    <div class="report-stat-value">${clearCount}</div>
+                    <div class="report-stat-label">Clear Records</div>
+                </div>
+                <div class="report-stat">
+                    <div class="report-stat-value">${formatCurrency(defaultersAmount, 'USD')}</div>
+                    <div class="report-stat-label">Outstanding Amount</div>
+                </div>
+            `;
+            
+            // Generate report table
+            const reportTableContainer = document.getElementById('reportTableContainer');
+            
+            if (filteredRecords.length === 0) {
+                reportTableContainer.innerHTML = '<p class="no-data-message">No records found for the selected criteria.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>National ID</th>
+                            <th>Phone Number</th>
+                            <th>Provider</th>
+                            <th>Loan Amount</th>
+                            <th>Status</th>
+                            <th>Restriction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            filteredRecords.forEach(record => {
+                const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+                
+                tableHTML += `
+                    <tr>
+                        <td>${record.name}</td>
+                        <td>${record.national_id}</td>
+                        <td>${record.phone_number}</td>
+                        <td>${record.provider}</td>
+                        <td>${formattedAmount}</td>
+                        <td><span class="status-badge ${record.status === 'default' ? 'status-default' : 'status-clear'}">${record.status === 'default' ? 'Default' : 'Clear'}</span></td>
+                        <td class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'LOAN DEFAULTER' : 'ALLOWED'}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            reportTableContainer.innerHTML = tableHTML;
+            
+            // Update report title based on type
+            const reportTitle = document.getElementById('reportTitle');
+            let titleText = 'Report Summary';
+            
+            switch(reportType) {
+                case 'defaulters':
+                    titleText = 'Defaulters Report';
+                    break;
+                case 'clear':
+                    titleText = 'Clear Records Report';
+                    break;
+                case 'all':
+                    titleText = 'All Records Report';
+                    break;
+                case 'provider':
+                    titleText = `${reportProvider} Records Report`;
+                    break;
+            }
+            
+            reportTitle.textContent = titleText;
+        }
+
+        // Enhanced Print Report Function
+        function printReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportProvider = document.getElementById('reportProvider').value;
+            
+            // Get filtered records for printing
+            let filteredRecords = allRecords;
+            
+            // Filter by provider if needed
+            if (reportProvider !== 'all') {
+                filteredRecords = filteredRecords.filter(record => record.provider === reportProvider);
+            }
+            
+            // Filter by report type
+            switch(reportType) {
+                case 'defaulters':
+                    filteredRecords = filteredRecords.filter(record => record.status === 'default');
+                    break;
+                case 'clear':
+                    filteredRecords = filteredRecords.filter(record => record.status === 'clear');
+                    break;
+                case 'provider':
+                    // Already filtered by provider
+                    break;
+                // 'all' doesn't need additional filtering
+            }
+            
+            // Calculate statistics for print
+            const total = filteredRecords.length;
+            const defaultersCount = filteredRecords.filter(d => d.status === 'default').length;
+            const clearCount = filteredRecords.filter(d => d.status === 'clear').length;
+            const defaultersAmount = filteredRecords
+                .filter(record => record.status === 'default')
+                .reduce((sum, record) => sum + record.loan_amount, 0);
+            
+            // Create a print window
+            const printWindow = window.open('', '_blank');
+            
+            // Add print-specific styles
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Loan Default Report</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            margin: 20px;
+                            color: #333;
+                        }
+                        .print-header {
+                            text-align: center;
+                            margin-bottom: 20px;
+                            border-bottom: 2px solid #6a11cb;
+                            padding-bottom: 10px;
+                        }
+                        .print-header h1 {
+                            color: #6a11cb;
+                            margin: 0;
+                        }
+                        .print-header p {
+                            margin: 5px 0;
+                            color: #666;
+                        }
+                        .report-stats {
+                            display: grid;
+                            grid-template-columns: repeat(4, 1fr);
+                            gap: 15px;
+                            margin-bottom: 20px;
+                        }
+                        .report-stat {
+                            background: #f8f9fa;
+                            padding: 15px;
+                            border-radius: 10px;
+                            text-align: center;
+                            border: 1px solid #ddd;
+                        }
+                        .report-stat-value {
+                            font-size: 24px;
+                            font-weight: bold;
+                            color: #6a11cb;
+                        }
+                        .report-stat-label {
+                            font-size: 14px;
+                            color: #666;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                        }
+                        th, td {
+                            padding: 12px 15px;
+                            text-align: left;
+                            border-bottom: 1px solid #ddd;
+                        }
+                        th {
+                            background-color: #6a11cb;
+                            color: white;
+                        }
+                        tr:nth-child(even) {
+                            background-color: #f9f9f9;
+                        }
+                        .status-badge {
+                            padding: 5px 10px;
+                            border-radius: 15px;
+                            font-size: 12px;
+                            font-weight: bold;
+                        }
+                        .status-default {
+                            background-color: #ff6b6b;
+                            color: white;
+                        }
+                        .status-clear {
+                            background-color: #56ab2f;
+                            color: white;
+                        }
+                        .restricted {
+                            color: #ff416c;
+                            font-weight: bold;
+                        }
+                        .clear {
+                            color: #56ab2f;
+                            font-weight: bold;
+                        }
+                        .print-footer {
+                            margin-top: 30px;
+                            text-align: center;
+                            font-size: 12px;
+                            color: #666;
+                            border-top: 1px solid #ddd;
+                            padding-top: 10px;
+                        }
+                        .no-data-message {
+                            text-align: center;
+                            padding: 40px;
+                            color: #666;
+                            font-style: italic;
+                        }
+                    </style>
+                </head>
+                <body>
+            `);
+            
+            // Get report title
+            let titleText = 'Report Summary';
+            switch(reportType) {
+                case 'defaulters':
+                    titleText = 'Defaulters Report';
+                    break;
+                case 'clear':
+                    titleText = 'Clear Records Report';
+                    break;
+                case 'all':
+                    titleText = 'All Records Report';
+                    break;
+                case 'provider':
+                    titleText = `${reportProvider} Records Report`;
+                    break;
+            }
+            
+            // Add header
+            printWindow.document.write(`
+                <div class="print-header">
+                    <h1>Loan Default Tracking System</h1>
+                    <h2>${titleText}</h2>
+                    <p>Generated on ${new Date().toLocaleDateString()}</p>
+                </div>
+            `);
+            
+            // Add report stats
+            printWindow.document.write(`
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value">${total}</div>
+                        <div class="report-stat-label">Total Records</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value">${defaultersCount}</div>
+                        <div class="report-stat-label">Defaulters</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value">${clearCount}</div>
+                        <div class="report-stat-label">Clear Records</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value">${formatCurrency(defaultersAmount, 'USD')}</div>
+                        <div class="report-stat-label">Outstanding Amount</div>
+                    </div>
+                </div>
+            `);
+            
+            // Add report table if there are records
+            if (filteredRecords.length > 0) {
+                let tableHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>National ID</th>
+                                <th>Phone Number</th>
+                                <th>Provider</th>
+                                <th>Loan Amount</th>
+                                <th>Status</th>
+                                <th>Restriction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                filteredRecords.forEach(record => {
+                    const formattedAmount = formatCurrency(record.loan_amount, record.currency || 'USD');
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${record.name}</td>
+                            <td>${record.national_id}</td>
+                            <td>${record.phone_number}</td>
+                            <td>${record.provider}</td>
+                            <td>${formattedAmount}</td>
+                            <td><span class="status-badge ${record.status === 'default' ? 'status-default' : 'status-clear'}">${record.status === 'default' ? 'Default' : 'Clear'}</span></td>
+                            <td class="${record.status === 'default' ? 'restricted' : 'clear'}">${record.status === 'default' ? 'LOAN DEFAULTER' : 'ALLOWED'}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += `
+                        </tbody>
+                    </table>
+                `;
+                
+                printWindow.document.write(tableHTML);
+            } else {
+                printWindow.document.write('<p class="no-data-message">No records found for the selected criteria.</p>');
+            }
+            
+            // Add footer
+            printWindow.document.write(`
+                <div class="print-footer">
+                    <p>Loan Default Tracking System &copy; 2025 | Confidential Report</p>
+                </div>
+            `);
+            
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            
+            // Print after a short delay to ensure content is loaded
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        }
+
+        // Setup dashboard event listeners
+        function setupDashboardEventListeners() {
+            // Tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    if (tabId === 'reminders') {
+                        displayReminders();
+                    } else if (tabId === 'reports') {
+                        generateReport();
+                    }
+                });
+            });
+            
+            // Search
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+            
+            // Add record form
+            document.getElementById('addRecordForm').addEventListener('submit', addNewRecord);
+            
+            // Test registration
+            document.getElementById('testRegistrationBtn').addEventListener('click', testSimRegistration);
+            
+            // Custom reminder form
+            document.getElementById('customReminderForm').addEventListener('submit', createCustomReminder);
+            
+            // Report generation
+            document.getElementById('generateReportBtn').addEventListener('click', generateReport);
+            document.getElementById('printReportBtn').addEventListener('click', printReport);
+            
+            // Dashboard cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    document.querySelector('[data-tab="search"]').classList.add('active');
+                    document.getElementById('search-tab').classList.add('active');
+                    
+                    displayFilteredRecords(filter);
+                    
+                    const searchInput = document.getElementById('searchInput');
+                    switch(filter) {
+                        case 'default': searchInput.placeholder = 'Search defaulters...'; break;
+                        case 'clear': searchInput.placeholder = 'Search clear records...'; break;
+                        case 'blocked': searchInput.placeholder = 'Search blocked registrations...'; break;
+                        default: searchInput.placeholder = 'Enter National ID, Phone Number, or Name';
+                    }
+                });
+            });
+        }
+
+        // Utility functions
+        function showAlert(alertId, message, type) {
+            const alert = document.getElementById(alertId);
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            setTimeout(() => { alert.style.display = 'none'; }, 5000);
+        }
+
+        // Demo accounts
+        function setupDemoAccounts() {
+            document.querySelectorAll('.demo-account').forEach(account => {
+                account.addEventListener('click', function() {
+                    const email = this.getAttribute('data-email');
+                    const password = this.getAttribute('data-password');
+                    document.getElementById('email').value = email;
+                    document.getElementById('password').value = password;
+                });
+            });
+        }
+
+        // Authentication tabs
+        function setupAuthTabs() {
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.auth-content').forEach(content => content.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}Content`).classList.add('active');
+                });
+            });
+        }
+
+        // Initialize application
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeDemoAccounts();
+            setupDemoAccounts();
+            setupAuthTabs();
+            
+            const user = checkAuthentication();
+            if (user) {
+                showSection('dashboard');
+            } else {
+                showSection('auth');
+            }
+        });
+    </script>
+</body>
+</html>
